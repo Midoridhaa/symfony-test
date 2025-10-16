@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Bâtiments{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">🏢 Liste des Bâtiments</h2>
+        <a href="{{ path('app_BatimentMedRidhaBenMenadi_create') }}" class="btn btn-success">
+            ➕ Ajouter un Bâtiment
+        </a>
+    </div>
+
+    {% if BatimentMedRidhaBenMenadi is empty %}
+        <div class="alert alert-warning text-center">
+            Aucun bâtiment n’a encore été ajouté.
+        </div>
+    {% else %}
+        <table class="table table-striped table-hover align-middle shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Adresse</th>
+                    <th>Capacité</th>
+                    <th>Date de Création</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for batiment in BatimentMedRidhaBenMenadi %}
+                    <tr>
+                        <td>{{ batiment.id }}</td>
+                        <td>{{ batiment.nom ?? '—' }}</td>
+                        <td>{{ batiment.adresse ?? '—' }}</td>
+                        <td>{{ batiment.capacite ?? '—' }}</td>
+                        <td>{{ batiment.dateCreation ? batiment.dateCreation|date('d/m/Y') : '—' }}</td>
+                        <td class="text-center">
+                            <a href="{{ path('app_author_details', {id: batiment.id}) }}" class="btn btn-sm btn-info text-white">
+                                🔍 Voir
+                            </a>
+                            <a href="{{ path('app_BatimentMedRidhaBenMenadi_update', {id: batiment.id}) }}" class="btn btn-sm btn-warning text-white">
+                                ✏️ Modifier
+                            </a>
+                            <a href="{{ path('app_batiment_BatimentMedRidhaBenMenadi_delete', {id: batiment.id}) }}"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Voulez-vous vraiment supprimer ce bâtiment ?');">
+                                🗑️ Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}
